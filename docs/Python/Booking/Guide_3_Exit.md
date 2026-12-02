@@ -1,4 +1,4 @@
-# Guide 3 – Exit och serverloopar
+# Guide 3 – Exit
 
 ## Målet
 Lägg till Exit på klient och server. Servern ska kunna vänta på klienter och hantera flera requests från samma klient.
@@ -7,7 +7,7 @@ Lägg till Exit på klient och server. Servern ska kunna vänta på klienter och
 - `serverActive` är den yttre loopen. Den håller servern igång och ser till att servern kan vänta på nästa klient efter att en klient kopplat från.
 - `clientActive` är den inre request-loopen. Den hanterar flera förfrågningar från den aktuella klienten och avslutas när klienten väljer Exit.
 
-Servern hanterar en klient i taget, inte flera samtidigt.
+Servern endast hanterar en klient i taget. Först när en klient kopplat från kan nästa klient ansluta.
 
 ## 2. Klientens Exit-case
 Lägg till i klientens `match menu`:
@@ -17,7 +17,7 @@ case "Exit":
     os.system("cls")
     request = {"Action": menu}
     client.sendall((json.dumps(request) + "\n").encode())
-    response = json.loads(client.recv(4096))
+    response = json.loads(clientFile.readline())
     print(response["Message"])
     menu = ""
     client.close()
@@ -33,36 +33,39 @@ while serverActive:
 print("Server waiting for a client...")
 client, address = server.accept()
 
+clientFile = client.makefile("r", encoding="utf-8")
+
 respons = {}
 respons["Status"] = "success"
-respons["Message"] = "Connected to server!
+respons["Message"] = "Connected to server!"
 
-client.sendall(json.dumps(response).encode())
+client.sendall(json.dumps(response) + "\n"))
 
 print("Client connected:", address)
 
-    clientActive = True
-    while clientActive:
-        request = json.loads(client.recv(4096))
+clientActive = True
+while clientActive:
 
-        match (request["Action"]):
-            case ("Exit"):
+    request = json.loads(clientFile.readline())
 
-                respons["Status"] = "success"
-                respons["Message"] = "Disconnected from server"
+    match (request["Action"]):
 
-                client.sendall((json.dumps(response) + "\n").encode())
-                client.close()
-                loggedIn = False
-                curUser = ""
-                clientActive = False
+        case ("Exit"):
 
-            case _:
-                response = {
-                    "Status": "fail",
-                    "Message": "Invalid request"
-                }
-                client.sendall((json.dumps(response) + "\n").encode())
+            respons["Status"] = "success"
+            respons["Message"] = "Disconnected from server"
+
+            client.sendall((json.dumps(response) + "\n").encode())
+            client.close()
+            clientActive = False
+
+        case _:
+
+            response = {
+                "Status": "fail",
+                "Message": "Invalid request"
+            }
+            client.sendall((json.dumps(response) + "\n").encode())
 ```
 
 ## 4. Förstå request-loopen

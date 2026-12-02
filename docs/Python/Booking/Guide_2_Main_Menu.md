@@ -1,9 +1,9 @@
 # Guide 2 – Main Menu
 
 ## Målet
-Bygg ett menysystem på klientsidan med en lista och en loop. I den här guiden visas Main Menu, men menyvalen är ännu inte kopplade till funktioner.
+Bygg ett menysystem på klientsidan med en lista och en loop. I den här guiden visas Main Menu, övriga menyer implementeras senare.
 
-## 1 os och cls
+## 1. OS och 'cls'
 
 Klientkoden använder:
 
@@ -58,6 +58,7 @@ menu = "Main Menu"
 while menu:
     match menu:
         case "Main Menu":
+
             os.system("cls")
             print(menu + "\n")
             menuOptions = ["View Events", "Exit"]
@@ -69,6 +70,7 @@ while menu:
             menu = menuOptions[selected]
 
         case _:
+
             print("Menu:",  menu, "not yet implemented.")
             menu = "Main Menu"
             input("Press any key to continue...")

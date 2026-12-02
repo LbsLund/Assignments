@@ -15,8 +15,8 @@ import os
 client = socket.socket()
 client.connect(("127.0.0.1", 5000))
 
-message = client.recv(4096).decode()
-print(message)
+respons = client.recv(4096).decode()
+print(respons)
 ```
 
 - `socket.socket()` skapar en socket.
@@ -46,8 +46,11 @@ client.sendall("Connected to server".encode())
 - `listen()` gör servern redo att ta emot anslutningar.
 - `accept()` väntar på en klient och returnerar socketen samt klientens adress.
 - `sendall()` skickar data. `encode()` gör om text till bytes.
+- Socketar skickar bytes. `encode()` gör text till bytes och `decode()` gör bytes till text.
+- TCP är en byte-ström och garanterar inte att ett `recv()` motsvarar ett helt meddelande i större program.
 
 `127.0.0.1` betyder den egna datorn. Port `5000` är porten som används.
+
 
 ## Testa
 

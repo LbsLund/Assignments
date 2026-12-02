@@ -1,4 +1,4 @@
-# Guide 1 – Client, Server, Dictionary och JSON
+# Guide 1 – Client & Server
 
 ## Målet
 Koppla ihop en klient och en server. Använd dictionaries för att strukturera information och JSON för att skicka den mellan programmen.
