@@ -1,4 +1,4 @@
-# 6. Flera klienter efter varandra
+# 6. Flera klienter
 
 ## Målet
 
@@ -11,37 +11,31 @@ I det här steget hanterar servern **en klient åt gången**. Den väntar allts�
 Tidigare accepterade servern en enda klient:
 
 ```python
+# Code from previous guides  
+print("Server waiting for a client...")
+
 client, address = server.accept()
+print("Client connected: ", address)
+
+client.sendall("Connected to server".encode())
+
 ```
 
-Flytta i stället anslutningshanteringen in i en yttre loop:
+Använd en loop för att möjliggöra att flera användare ansluter efter varandra.  Skapa en bool som heter *serverActive* och använd den som villkor för loopen. Viktigt att *clientActive* loopen och hela `match`-logiken är innanför *serverActive* loopen.
 
 ```python
+# New code
 serverActive = True
 
 while serverActive:
 
+    # Code from previous guides 
     print("Server waiting for a client...")
 
     client, address = server.accept()
     print("Client connected: ", address)
 
     client.sendall("Connected to server".encode())
-
-    clientActive = True
-    while clientActive:
-
-        service = client.recv(4096).decode()
-
-        match service:
-            case "Exit":
-                client.sendall("Disconnected from server".encode())
-                print("Client disconnected from server")
-                client.close()
-                clientActive = False
-
-            case _:
-                client.sendall("error".encode())
 ```
 
 ## Två loopar med olika uppgifter
@@ -52,11 +46,11 @@ while serverActive:
 - När klienten skickar `Exit` stängs klientens socket och `clientActive` sätts till `False`.
 - Då avslutas den inre loopen och servern går tillbaka till den yttre loopen. Nästa varv väntar servern på en ny klient.
 
-`serverActive` är här alltid `True`. Den används för att hålla servern igång. I den här grundversionen finns ännu inget kommando för att stänga av servern på ett kontrollerat sätt.
+`serverActive` är här alltid `True`. Den används för att hålla servern igång. I den här versionen finns ännu inget kommando för att stänga av servern på ett kontrollerat sätt.
 
 ## Viktigt: en klient åt gången
 
-Den här lösningen hanterar inte flera anslutna klienter samtidigt. Om en klient är ansluten och inte skickar något mer kommer servern att vänta på den klienten. För att hantera flera klienter samtidigt behöver man senare exempelvis använda trådar (`threading`) eller asynkron programmering.
+Den här lösningen hanterar inte flera anslutna klienter samtidigt. Om en klient är ansluten och inte skickar något mer kommer servern att vänta på den klienten.
 
 ## Testa
 

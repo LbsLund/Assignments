@@ -1,4 +1,4 @@
-# 7. Skapa användare och logga in
+# 7. Skapa användare
 
 ## Målet
 
@@ -10,7 +10,7 @@ I den här övningen är kontona bara sparade i minnet. De finns kvar så länge
 
 ## Server – lagra användare
 
-Lägg till en dictionary före serverns loop:
+Lägg till en dictionary före *serverActive* loopen:
 
 ```python
 users = {}

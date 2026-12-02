@@ -15,14 +15,14 @@ case "Log in":
     print(menu + "\n")
 
     client.sendall(menu.encode())
-    message = client.recv(4096).decode()
-    print(message, end=' ')
+    respons = client.recv(4096).decode()
+    print(respons, end=' ')
 
-    message = input()
-    client.sendall(message.encode())
+    password = input()
+    client.sendall(password.encode())
 
-    message = client.recv(4096).decode()
-    print(message)
+    respons = client.recv(4096).decode()
+    print(respons)
 
     if message == "success":
         menu = "Main Menu"
@@ -45,33 +45,16 @@ case ("Log in", False):
     if password == "admin":
         loggedIn = True
         client.sendall("success".encode())
+        print(address, " successfully logged in to server")
     else:
         client.sendall("fail".encode())
+        print(address, " failed to logged in to server")
 ```
 
-## Matcha två värden
+## Inloggning
 
-`match (request, loggedIn)` matchar en tuple med två värden. Servern tar hänsyn både till kommandot och om användaren är inloggad.
-
-| request | loggedIn | Vad händer? |
-|---|---|---|
-| `Log in` | `False` | Fråga efter lösenord |
-| `Log in` | `True` | Matchar inte inloggningsfallet |
-| `Exit` | `False` | Avsluta anslutningen |
-| `Exit` | `True` | Avsluta anslutningen |
-| Annat | Valfritt | `case _` hanterar det |
-
-## Vad betyder `True | False`?
-
-```python
-case ("Exit", True | False):
-```
-
-`True | False` betyder att värdet får vara antingen True eller False. Det är ett OR-mönster. Exit kan därför hanteras oavsett om användaren är inloggad.
-
-## Varför är match användbart på servern?
-
-Servern måste tolka kommandon och kontrollera om användaren får utföra dem. Att matcha flera värden samtidigt är praktiskt när fler funktioner läggs till, exempelvis saldo, insättning och transaktionshistorik. Klienten kan visa menyer, men servern ska alltid kontrollera behörighet.
+- `loggedIn` finns på servern; klienten kan inte själv bestämma att den är inloggad.
+- Lösenordet `admin` är bara ett undervisningsexempel, inte säker lösenordshantering.
 
 ## Testa
 
