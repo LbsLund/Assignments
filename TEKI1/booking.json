@@ -7,7 +7,7 @@
   "issues": [
     {
       "title": "Booking",
-      "body": "Bokningssystem med klient-server lösning.",
+      "body": "Bokningssystem med klient-server.",
       "replace_labels": true,
 
       "labels": [
