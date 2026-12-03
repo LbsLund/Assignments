@@ -4,7 +4,7 @@
 Skapa en bokningsdictionary på servern. En bokning kopplas till ett namn och ett event. Vi använder en tuple som key och en lista som value.
 
 ## 1. Bokningsdictionary
-Lägg till en dictionary för bokningar på servern, innan *serverActive*-loopen:
+Lägg till en dictionary för bokningar på servern, efter era imports innan er server-socket:
 
 ```python
 bookings = {}

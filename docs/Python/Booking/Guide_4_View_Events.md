@@ -4,7 +4,7 @@
 Lägg till View Events. Klienten ber servern om eventen. Servern skickar `events` som JSON och klienten skriver ut informationen.
 
 ## 1. Eventdictionary på servern
-Lägg till en dictionary för events på servern, innan *serverActive*-loopen:
+Lägg till en dictionary för events på servern, efter era imports innan er server-socket:
 
 ```python
 events = {
