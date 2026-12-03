@@ -30,42 +30,42 @@ Efter att socketen har skapats, bundits och satts i lyssningsläge:
 serverActive = True
 while serverActive:
     
-print("Server waiting for a client...")
-client, address = server.accept()
+    print("Server waiting for a client...")
+    client, address = server.accept()
 
-clientFile = client.makefile("r", encoding="utf-8")
+    clientFile = client.makefile("r", encoding="utf-8")
 
-response = {}
-response["Status"] = "success"
-response["Message"] = "Connected to server!"
+    response = {}
+    respons["Status"] = "success"
+    respons["Message"] = "Connected to server!"
 
-client.sendall((json.dumps(response) + "\n").encode())
+    client.sendall((json.dumps(response) + "\n").encode())
 
-print("Client connected:", address)
+    print("Client connected:", address)
 
-clientActive = True
-while clientActive:
+    clientActive = True
+    while clientActive:
 
-    request = json.loads(clientFile.readline())
+        request = json.loads(clientFile.readline())
 
-    match (request["Action"]):
+        match (request["Action"]):
 
-        case ("Exit"):
+            case ("Exit"):
 
-            respons["Status"] = "success"
-            respons["Message"] = "Disconnected from server"
+                respons["Status"] = "success"
+                respons["Message"] = "Disconnected from server"
 
-            client.sendall((json.dumps(response) + "\n").encode())
-            client.close()
-            clientActive = False
+                client.sendall((json.dumps(response) + "\n").encode())
+                client.close()
+                clientActive = False
 
-        case _:
+            case _:
 
-            response = {
-                "Status": "fail",
-                "Message": "Invalid request"
-            }
-            client.sendall((json.dumps(response) + "\n").encode())
+                response = {
+                    "Status": "fail",
+                    "Message": "Invalid request"
+                }
+                client.sendall((json.dumps(response) + "\n").encode())
 ```
 
 ## 4. Förstå request-loopen
