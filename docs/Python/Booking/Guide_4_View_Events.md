@@ -41,7 +41,7 @@ case "View Events":
 Lägg till i serverns `match`:
 
 ```python
-case ("View Events", True):
+case "View Events":
     response["Status"] = "success"
     response["Message"] = events
     client.sendall((json.dumps(response) + "\n").encode())
