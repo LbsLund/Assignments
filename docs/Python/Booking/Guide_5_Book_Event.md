@@ -4,7 +4,7 @@
 Skapa en bokningsdictionary på servern. En bokning kopplas till ett namn och ett event. Vi använder en tuple som key och en lista som value.
 
 ## 1. Bokningsdictionary
-Lägg till på servern:
+Lägg till en dictionary för bokningar på servern, innan *serverActive*-loopen:
 
 ```python
 bookings = {}
@@ -14,7 +14,7 @@ En nyckel kan vara en tuple, exempelvis `("Alex", "Event1")`. En tuple kan anvä
 
 ## 2. Serverns Book Event-case
 ```python
-case ("Book Event", True):
+case "Book Event":
     event = request["Event"]
     tickets = int(request["Tickets"])
     name = request["Name"]
@@ -57,7 +57,7 @@ case "Book Event":
     request["Name"] = input("Name: ")
 
     client.sendall((json.dumps(request) + "\n").encode())
-    response = json.loads(client.recv(4096))
+    response = json.loads(clientFile.readline())
 
     print(response["Message"])
     menu = "Main Menu"
