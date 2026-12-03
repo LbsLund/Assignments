@@ -70,14 +70,14 @@ server.listen()
 
 print("Server waiting for a client...")
 client, address = server.accept()
-
+    
 clientFile = client.makefile("r", encoding="utf-8")
 
-respons = {}
-respons["Status"] = "success"
-respons["Message"] = "Connected to server!
+response = {}
+response["Status"] = "success"
+response["Message"] = "Connected to server!"
 
-client.sendall(json.dumps(response) + "\n"))
+client.sendall((json.dumps(response) + "\n")).encode())
 
 print("Client connected:", address)
 client.close()
