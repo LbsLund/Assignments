@@ -3,7 +3,7 @@
 ## Målet
 Bygg ett menysystem på klientsidan med en lista och en loop. I den här guiden visas Main Menu, övriga menyer implementeras senare.
 
-## 1. OS och 'cls'
+### OS och 'cls'
 
 Klientkoden använder:
 
@@ -18,65 +18,97 @@ os.system('cls')
 
 Det påverkar bara terminalens utseende – inte anslutningen eller programmets data. På macOS och Linux används normalt `clear` i stället.
 
-## 2. Variabel som håller reda på menyn
+### Variabel som håller reda på menyn
 ```python
 menu = "Main Menu"
 ```
 
-## 3. Lista med menyval
+### Lista med menyval
 ```python
 menuOptions = ["Balance", "Deposit", "View Events",
                "Book Event", "View Bookings", "Exit"]
 ```
 Varje menyval är en sträng i listan. Det gör det enkelt att lägga till eller ändra alternativ.
 
-## 4. Skriv ut alternativen
+### Skriv ut alternativen
 ```python
 for x in range(len(menuOptions)):
     print(x + 1, menuOptions[x])
 ```
 `range(len(menuOptions))` ger listans index. Eftersom index börjar på 0 skriver vi `x + 1` så att användaren ser menyval från 1.
 
-## 5. Läs användarens val
+### Läs användarens val
 ```python
 selected = int(input("Select option: ")) - 1
 menu = menuOptions[selected]
 ```
 Vi drar bort 1 eftersom användarens val börjar på 1 medan listans index börjar på 0.
 
-## 6. Klient - Main Menu
-Det är klienten som ansvara för användargränssnittet. Därför är det klienten som håller reda på vilken meny som ska visas, hur de ser ut och vilka alternativ som finns. Servern behöver inte veta något om menyerna. Lägg till kod för *Main Menu* i klienten. Import ska stå överst i filen, tillsammans med övriga imports.
+## 1.Klient
+Det är klienten som ansvara för användargränssnittet. Därför är det klienten som håller reda på vilken meny som ska visas, hur de ser ut och vilka alternativ som finns. Servern behöver inte veta något om menyerna. Lägg till kod för *Main Menu* i klienten. 
 
-```python
-import os
-```
+1. För att tömma konsollen mellan varje meny använder vi `os.system('cls')` i Windows. för att det ska fungera behöver vi importera `os`-modulen. Import ska stå överst i filen, tillsammans med övriga imports.
 
-Meny-loopen ligger efter koden där klienten ansluter till servern och tar emot ett svar. Den ska ligga innan klienten stängs.
+    ```python
+    import os
+    ```
 
-```python
-menu = "Main Menu"
-while menu:
-    match menu:
-        case "Main Menu":
+2. Skapa en stäng-variabel och en meny-loop som ska hålla koll på vilken meny som ska visas. Strängvariabeln `menu` håller reda på vilken meny som ska visas och loopen kör så länge `menu` inte är en tom sträng. Loopen ska ligga efter koden där klienten ansluter till servern och innan klienten stängs.
 
-            os.system("cls")
-            print(menu + "\n")
-            menuOptions = ["View Events", "Exit"]
+    ```python
+    menu = "Main Menu"
+    while menu:
+    ```
+3. Skapa en `match`-sats som väljer vilken meny som ska visas baserat på värdet i `menu`. Match-satsen ska ligga inuti loopen och indenteras ett steg.
 
-            for x in range(len(menuOptions)):
-                print(x + 1, menuOptions[x])
+    ```python
+        match menu:
+    ```
+5. Skapa ett `case` för *Main Menu*. Koden som ska köras när *Main Menu* visas ska indenteras ett steg för att tillhöra `match`-satsen.
 
-            selected = int(input("Select option: ")) - 1
-            menu = menuOptions[selected]
+    ```python
+    case "Main Menu":
+    ```
+6. I `case`-blocket rensar vi konsollen med `os.system('cls')`. Sedan skriver vi ut namnet på menyn och gör en tom rad.
 
-        case _:
+    ```python
+    os.system("cls")
+    print(menu + ":\n")
+    ```
 
-            print("Menu:",  menu, "not yet implemented.")
-            menu = "Main Menu"
-            input("Press any key to continue...")
-```
+7. Skapa en lista med menyvalen som ska visas i *Main Menu*. Listan ska ligga i `case`-blocket. Skapa sedan en `for`-loop som skriver ut menyvalen med nummer. På grund av nollindexeringen i listor behöver vi addera 1 till indexet när vi skriver ut menyvalen.
 
-`while menu` fortsätter så länge `menu` inte är en tom sträng. Alternativen går ännu tillbaka till Main Menu eftersom funktionerna kommer senare.
+    ```python
+    menuOptions = ["View Events", "Exit"]
 
-## Testa
+    for x in range(len(menuOptions)):
+        print(x + 1, menuOptions[x])
+    ```
+
+8. Läs in användarens val med `input()`. Eftersom `input()` returnerar en sträng omvandlar vi den till ett heltal med `int()`. Vi drar bort 1 från användarens val eftersom listans index börjar på 0. 
+
+    ```python
+    selected = int(input("Select option: ")) - 1
+    ```
+8. Använd det valda indexet för att hämta menyvalet från listan och spara det i variabeln `menu`. Då kommer loopen att visa den valda menyn i nästa iteration.
+
+    ```python
+    menu = menuOptions[selected]
+    ```
+9. Skapa ett default-`case`. Det gör vi med hjälp av `case _:`, koden i detta case kommer att köras om menyvalet inte matchar något annat case. Töm konsollen, skriv ut att menyvalet inte är implementerat. 
+
+    ```python
+    case _:
+
+        os.system("cls")
+        print("Menu:",  menu, "not yet implemented.")
+    ```
+10. I er default-`case` sätter ni `menu` till *Main Menu* och vänta på input från användaren.
+
+    ```python
+    menu = "Main Menu"
+    input("Press any key to continue...")
+    ```
+
+## 2. Testa
 Prova att välja olika alternativ. I nuvarande version är inte övrig menyer implementerade, men kolla så att vald meny-namn skrivs ut som `not yet implemented`.
