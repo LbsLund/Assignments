@@ -16,19 +16,7 @@ events = {
 ```
 Eventnamnet är key. Värdet är en dictionary med eventets egenskaper.
 
-## 2. Serverns case
-Lägg till i serverns `match`:
-
-```python
-case ("View Events", True):
-    response["Status"] = "success"
-    response["Message"] = events
-    client.sendall((json.dumps(response) + "\n").encode())
-```
-
-Servern skickar eventinformationen i `Message`. När klienten använder `json.loads()` blir JSON-objektet en Python-dictionary igen.
-
-## 3. Klientens menyval
+## 2. Klientens menyval
 Lägg till i klientens `match menu`:
 
 ```python
@@ -49,6 +37,17 @@ case "View Events":
     menu = "Main Menu"
     input("Press any key to continue...")
 ```
+## 3. Serverns case
+Lägg till i serverns `match`:
+
+```python
+case ("View Events", True):
+    response["Status"] = "success"
+    response["Message"] = events
+    client.sendall((json.dumps(response) + "\n").encode())
+```
+
+Servern skickar eventinformationen i `Message`. När klienten använder `json.loads()` blir JSON-objektet en Python-dictionary igen.
 
 ## 4. Förstå looparna
 Den yttre loopen går igenom alla event. `event` blir eventnamnet och `details` blir dictionaryn med information om eventet. Den inre loopen går igenom egenskaperna i eventet, exempelvis `Tickets` och `20`.
