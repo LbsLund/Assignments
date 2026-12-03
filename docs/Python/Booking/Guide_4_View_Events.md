@@ -26,7 +26,7 @@ case "View Events":
 
     request = {"Action": menu}
     client.sendall((json.dumps(request) + "\n").encode())
-    response = json.loads(client.recv(4096))
+    response = json.loads(clientFile.readline())
 
     for event, details in response["Message"].items():
         print("Event:", event)
