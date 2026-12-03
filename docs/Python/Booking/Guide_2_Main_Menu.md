@@ -51,7 +51,7 @@ Det är klienten som ansvara för användargränssnittet. Därför är det klien
 import os
 ```
 
-Meny-loopen ligger efter att koden där klienten ansluter till servern och tar emot ett svar. Den ska ligga innan klienten stängs.
+Meny-loopen ligger efter koden där klienten ansluter till servern och tar emot ett svar. Den ska ligga innan klienten stängs.
 
 ```python
 menu = "Main Menu"
