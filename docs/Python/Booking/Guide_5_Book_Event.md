@@ -15,13 +15,13 @@ bookings = {
 
 ## Implementation – Server
 
-1. **I `server.py`, direkt efter `users` och innan serverns socket skapas**, skapar vi en tom dictionary för bokningarna. Den ska finnas utanför klientloopen så att bokningarna finns kvar när en klient kopplar från.
+1. I `server.py`, direkt efter `users` och innan serverns socket skapas, skapar vi en tom dictionary för bokningarna. Den ska finnas utanför klientloopen så att bokningarna finns kvar när en klient kopplar från.
 
     ```python
     bookings = {}
     ```
 
-2. **I serverns `match`-sats, före `case _:`**, lägger vi till ett case för `"Book Event"`. Vi hämtar informationen från request-dictionaryn. `int()` omvandlar biljettantalet från en sträng till ett heltal.
+2. I serverns `match`-sats, före `case _:`, lägger vi till ett case för `"Book Event"`. Vi hämtar informationen från request-dictionaryn. `int()` omvandlar biljettantalet från en sträng till ett heltal.
 
     ```python
     case ("Book Event", True):
@@ -30,7 +30,7 @@ bookings = {
         name = request["Name"]
     ```
 
-3. **I samma `case ("Book Event", True)`-block, direkt efter att informationen hämtats**, kontrollerar vi först om eventet finns i `events`. Därefter kontrollerar vi att biljettantalet är större än noll och inte överstiger antalet lediga biljetter.
+3. I samma `case ("Book Event", True)`-block, direkt efter att informationen hämtats, kontrollerar vi först om eventet finns i `events`. Därefter kontrollerar vi att biljettantalet är större än noll och inte överstiger antalet lediga biljetter.
 
     ```python
         if event in events:
@@ -38,7 +38,7 @@ bookings = {
                 events[event]["Tickets"] -= tickets
     ```
 
-4. **I det inre `if`-blocket, efter att antalet lediga biljetter har minskats**, kontrollerar vi om bokningsnyckeln redan finns. Om den inte finns skapar vi en tom lista. Sedan lägger vi till biljettantalet i listan.
+4. I det inre `if`-blocket, efter att antalet lediga biljetter har minskats, kontrollerar vi om bokningsnyckeln redan finns. Om den inte finns skapar vi en tom lista. Sedan lägger vi till biljettantalet i listan.
 
     ```python
                 if (name, event) not in bookings:
@@ -47,7 +47,7 @@ bookings = {
                 bookings[(name, event)].append(tickets)
     ```
 
-5. **I samma server-case, efter bokningen och i respektive `else`-block**, anger vi om bokningen lyckades eller misslyckades. Efter kontrollerna skickar servern svaret till klienten.
+5. I samma server-case, efter bokningen och i respektive `else`-block, anger vi om bokningen lyckades eller misslyckades. Efter kontrollerna skickar servern svaret till klienten.
 
     ```python
                 response["Status"] = "success"
@@ -67,7 +67,7 @@ bookings = {
 
 ## Implementation – Klient
 
-6. **I klientens `Main Menu`-case, där `menuOptions` skapas**, lägger vi till `"Book Event"` om alternativet inte redan finns.
+6. I klientens `Main Menu`-case, där `menuOptions` skapas, lägger vi till `"Book Event"` om alternativet inte redan finns.
 
     ```python
     menuOptions = [
@@ -77,7 +77,7 @@ bookings = {
     ]
     ```
 
-7. **I klientens `match menu`, före `case _:`**, lägger vi till ett case för `"Book Event"`. Vi skapar en request-dictionary och fyller den med action, event, antal biljetter och namn. `input()` returnerar strängar, så servern omvandlar biljettantalet till ett heltal.
+7. I klientens `match menu`, före `case _:`, lägger vi till ett case för `"Book Event"`. Vi skapar en request-dictionary och fyller den med action, event, antal biljetter och namn. `input()` returnerar strängar, så servern omvandlar biljettantalet till ett heltal.
 
     ```python
     case "Book Event":
@@ -93,7 +93,7 @@ bookings = {
         client.sendall((json.dumps(request) + "\n").encode())
     ```
 
-8. **I samma `case "Book Event"`-block, direkt efter `sendall()`**, tar vi emot serverns svar med `clientFile.readline()` och omvandlar JSON-texten till en dictionary. Sedan skriver vi ut serverns meddelande och återgår till huvudmenyn.
+8. I samma `case "Book Event"`-block, direkt efter `sendall()`, tar vi emot serverns svar med `clientFile.readline()` och omvandlar JSON-texten till en dictionary. Sedan skriver vi ut serverns meddelande och återgår till huvudmenyn.
 
     ```python
         response = json.loads(clientFile.readline())
