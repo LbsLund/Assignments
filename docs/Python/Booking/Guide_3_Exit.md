@@ -1,15 +1,15 @@
 # Guide 3 – Exit
 
-## Målet
-Lägg till Exit på klient och server. Servern ska kunna vänta på klienter och hantera flera requests från samma klient.
+## Översikt
+I den här guiden lägger vi till Exit på klient och server. Servern ska kunna vänta på klienter och hantera flera requests från samma klient.
 
 ### Två loopar på servern
 - `serverActive` är den yttre loopen. Den håller servern igång och ser till att servern kan vänta på nästa klient efter att en klient kopplat från.
 - `clientActive` är den inre request-loopen. Den hanterar flera förfrågningar från den aktuella klienten och avslutas när klienten väljer Exit.
 
-Servern endast hanterar en klient i taget. Först när en klient kopplat från kan nästa klient ansluta.
+Servern kan endast hanterar en klient i taget. Först när en klient kopplat från kan nästa klient ansluta.
 
-## 1. Klienten
+## Implementation - Klient
 
 1. Lägg till `case "Exit":` i klientens `match menu`, ovanför `case _:`:
 
@@ -37,7 +37,7 @@ Servern endast hanterar en klient i taget. Först när en klient kopplat från k
     client.close()
     ```
 
-## 2. Servern
+## Implementation - Server
 1. Skapa en bool och en loop som gör att servern kan ta emot flera anslutningar efter varandar. Loopen ska vara efter att socketen har satts i lyssningsläge och innan servern skriver ut att den väntar på klienter. All kod under while-loopen ska indenteras så att den tillhör loopen, förutom sista raden som stänger servern:
 
     ```python
